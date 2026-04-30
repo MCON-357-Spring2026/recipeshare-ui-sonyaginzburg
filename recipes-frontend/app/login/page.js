@@ -15,15 +15,13 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError]       = useState("");
   const router = useRouter();
-  const data = await login(username, password);
-  saveAuth(username, password, data.id);   // data.id is the user's numeric id
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
     try {
-      await login(username, password);
-      saveAuth(username, password);
+      const data = await login(username, password);
+      saveAuth(username, password, data.id);   // data.id is the user's numeric id
       window.location.href = "/";   // ← full reload so NavBar re-reads localStorage
     } catch (err) {
       setError(err.message);

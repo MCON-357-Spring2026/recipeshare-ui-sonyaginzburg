@@ -1,7 +1,7 @@
 const BASE_URL = "";  // relative — proxied by Next.js to localhost:5000
 
-
 export function saveAuth(username, password, userId) {
+  if (typeof window === "undefined") return;
   localStorage.setItem("auth", JSON.stringify({ username, password, userId }));
 }
 
